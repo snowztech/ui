@@ -30,7 +30,7 @@
   font-size: var(--sn-text-sm);
   box-shadow: var(--sn-shadow-overlay);
   pointer-events: auto;
-  animation: sn-pop var(--sn-base) var(--sn-ease);
+  animation: sn-rise var(--sn-base) var(--sn-ease);
 }
 .sn-toast::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--sn-fg-subtle); }
 .sn-toast--success::before { background: var(--sn-success); }

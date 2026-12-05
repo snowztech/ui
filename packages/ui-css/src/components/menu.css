@@ -11,7 +11,7 @@
   color: var(--sn-fg);
   box-shadow: var(--sn-shadow-overlay);
 }
-.sn-menu:popover-open { animation: sn-pop var(--sn-fast) var(--sn-ease); }
+.sn-menu:popover-open { animation: sn-drop var(--sn-base) var(--sn-ease); transform-origin: top; }
 /* Sits under the button that opened it. Without anchor positioning the
    browser centers it, which still works. */
 @supports (position-area: block-end) {
@@ -40,6 +40,7 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background var(--sn-transition);
 }
 .sn-menu > :is(button, a):is(:hover, :focus-visible) { outline: none; background: var(--sn-hover); }
 .sn-menu > .sn-menu__danger { color: var(--sn-danger); }

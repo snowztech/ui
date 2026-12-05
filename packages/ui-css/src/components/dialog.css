@@ -12,7 +12,8 @@
   box-shadow: var(--sn-shadow-overlay);
 }
 .sn-dialog::backdrop { background: var(--sn-backdrop); }
-.sn-dialog[open] { animation: sn-pop var(--sn-base) var(--sn-ease); }
+.sn-dialog[open] { animation: sn-rise var(--sn-base) var(--sn-ease); }
+.sn-dialog[open]::backdrop { animation: sn-fade var(--sn-base) var(--sn-ease); }
 .sn-dialog__title {
   margin: 0 0 var(--sn-s-2);
   font-family: var(--sn-font-display);
@@ -23,7 +24,11 @@
 .sn-dialog__actions { display: flex; justify-content: flex-end; gap: var(--sn-s-2); margin-top: var(--sn-s-5); }
 
 /* Shared by everything that floats: dialog, menu, toast. */
-@keyframes sn-pop { from { opacity: 0; transform: scale(0.97); } }
+/* Overlays come from where they belong: dialogs and toasts rise into place, menus drop from their trigger. */
+@keyframes sn-pop  { from { opacity: 0; transform: scale(0.97); } }
+@keyframes sn-rise { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes sn-drop { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+@keyframes sn-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .sn-dialog[open], .sn-menu:popover-open, .sn-toast { animation: none; }
+  .sn-dialog[open], .sn-dialog[open]::backdrop, .sn-menu:popover-open, .sn-toast { animation: none; }
 }
