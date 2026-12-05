@@ -7,7 +7,7 @@
   border-radius: 50%;
   background: var(--sn-pressed);
   color: var(--sn-fg-muted);
-  font-family: var(--sn-font-mono);
+  font-family: var(--sn-font-control);
   font-size: max(10px, calc(var(--sn-avatar-size, 32px) * 0.38));
   font-weight: 500;
   overflow: hidden;

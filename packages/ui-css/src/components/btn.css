@@ -14,13 +14,14 @@
   cursor: pointer;
   text-decoration: none;
   transition: background var(--sn-transition), border-color var(--sn-transition),
-              color var(--sn-transition), box-shadow var(--sn-transition);
+              color var(--sn-transition), box-shadow var(--sn-transition), transform var(--sn-transition);
   white-space: nowrap;
   user-select: none;
   background: transparent;
   color: var(--sn-fg);
 }
 .sn-btn:focus-visible { outline: none; border-color: var(--sn-accent); box-shadow: var(--sn-focus-ring); }
+.sn-btn:active:not([disabled]) { transform: var(--sn-press); }
 .sn-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
 .sn-btn--sm { height: var(--sn-control-sm); font-size: var(--sn-text-xs); padding: 0 var(--sn-s-3); }
 .sn-btn--lg { height: var(--sn-control-lg); font-size: var(--sn-text-base); padding: 0 var(--sn-s-5); }
