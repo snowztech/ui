@@ -43,9 +43,14 @@ init();
 | `data-sn-theme-toggle`          | Toggles `[data-theme="light"]` on `<html>`, persists to localStorage |
 | `data-sn-storage-key="<key>"`   | Override the localStorage key used by the theme toggle  |
 | `.sn-tabs[role="tablist"]`     | Click and arrow keys pick a tab; shows the panel named by its `aria-controls`, hides the rest |
+| `.sn-menu[popover]`             | Focuses the first item on open, arrow keys and Home/End move between items, a pick closes it |
+| `dialog.sn-dialog`              | A click on the backdrop closes it, like Esc |
+| `.sn-tooltip`                   | Esc hides the tooltip under the pointer or focus |
 | `data-sn-toc` on a `.sn-toc`    | Opens the list beside the text, marks the section being read with `aria-current="location"` |
 
 ## API
+
+The script tag build exposes `SnowztechUI.toast("Saved")` too.
 
 ```ts
 init(root?: ParentNode): void
@@ -53,6 +58,9 @@ bindCopyButton(el: HTMLElement): void
 bindThemeToggle(el: HTMLElement): void
 bindToc(nav: HTMLElement): void
 bindTabs(list: HTMLElement): void
+bindMenu(menu: HTMLElement): void
+bindDialog(dialog: HTMLDialogElement): void
+toast(message: string, { tone?: "neutral" | "success" | "warning" | "danger", duration?: number }): void
 getTheme(key?: string): "light" | "dark"
 setTheme(theme: "light" | "dark", key?: string): void
 toggleTheme(key?: string): "light" | "dark"

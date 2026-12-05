@@ -36,7 +36,7 @@ for (const path of pages) {
       const heights = [28, 36, 44];
       const radii = ["4px", "6px", "10px", "50%", "0px"];
       const out: string[] = [];
-      document.querySelectorAll<HTMLElement>(".sn-btn, .sn-icon-btn, .sn-input, .sn-file, .sn-segmented, .sn-theme-toggle").forEach((el) => {
+      document.querySelectorAll<HTMLElement>(".sn-btn, .sn-icon-btn, .sn-input, .sn-file, .sn-segmented, .sn-theme-toggle, .sn-select").forEach((el) => {
         if (!el.offsetParent) return;
         const cs = getComputedStyle(el);
         const h = Math.round(el.getBoundingClientRect().height);

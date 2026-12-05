@@ -1,0 +1,46 @@
+/* Actions that open from a button, on the Popover API: Esc and a click
+   outside close it, no JS needed.
+   <button popovertarget="m">…</button>
+   <div id="m" popover class="sn-menu"><button>Edit</button>…</div> */
+.sn-menu {
+  min-width: 180px;
+  padding: var(--sn-s-1);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-surface);
+  background: var(--sn-bg-elev-2);
+  color: var(--sn-fg);
+  box-shadow: var(--sn-shadow-overlay);
+}
+.sn-menu:popover-open { animation: sn-pop var(--sn-fast) var(--sn-ease); }
+/* Sits under the button that opened it. Without anchor positioning the
+   browser centers it, which still works. */
+@supports (position-area: block-end) {
+  .sn-menu {
+    inset: auto;
+    margin: var(--sn-s-1) 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+.sn-menu > :is(button, a) {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: var(--sn-s-2);
+  width: 100%;
+  height: var(--sn-control-sm);
+  padding: 0 var(--sn-s-2);
+  border: 0;
+  border-radius: var(--sn-radius-chip);
+  background: transparent;
+  color: var(--sn-fg);
+  font-family: var(--sn-font-control);
+  font-size: var(--sn-text-sm);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sn-menu > :is(button, a):is(:hover, :focus-visible) { outline: none; background: var(--sn-hover); }
+.sn-menu > .sn-menu__danger { color: var(--sn-danger); }
+.sn-menu > hr { margin: var(--sn-s-1) 0; border: 0; border-top: 1px solid var(--sn-border); }

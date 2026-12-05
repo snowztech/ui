@@ -1,0 +1,38 @@
+/* Short messages that go away on their own. ui-js toast() makes the
+   region and the messages; this is only how they look. */
+.sn-toaster {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  right: var(--sn-gutter);
+  bottom: var(--sn-gutter);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sn-s-2);
+  pointer-events: none;
+}
+.sn-toast {
+  display: flex;
+  align-items: center;
+  gap: var(--sn-s-2);
+  max-width: min(360px, calc(100vw - 2 * var(--sn-gutter)));
+  padding: var(--sn-s-3) var(--sn-s-4);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-surface);
+  background: var(--sn-bg-elev-2);
+  color: var(--sn-fg);
+  font-size: var(--sn-text-sm);
+  box-shadow: var(--sn-shadow-overlay);
+  pointer-events: auto;
+  animation: sn-pop var(--sn-base) var(--sn-ease);
+}
+.sn-toast::before { content: ""; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--sn-fg-subtle); }
+.sn-toast--success::before { background: var(--sn-success); }
+.sn-toast--warning::before { background: var(--sn-warning); }
+.sn-toast--danger::before { background: var(--sn-danger); }

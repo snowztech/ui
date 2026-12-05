@@ -11,6 +11,8 @@
 @import "./components/segmented.css";
 @import "./components/tabs.css";
 @import "./components/input.css";
+@import "./components/select.css";
+@import "./components/switch.css";
 @import "./components/field.css";
 @import "./components/file.css";
 @import "./components/card.css";
@@ -31,3 +33,7 @@
 @import "./components/terminal.css";
 @import "./components/toc.css";
 @import "./components/theme-toggle.css";
+@import "./components/dialog.css";
+@import "./components/menu.css";
+@import "./components/tooltip.css";
+@import "./components/toast.css";

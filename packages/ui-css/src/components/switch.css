@@ -1,0 +1,30 @@
+/* On or off. A checkbox with role="switch", so labels, forms and the
+   keyboard work as usual. Wrap it in a <label> to put text beside it. */
+.sn-switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 18px;
+  margin: 0;
+  border-radius: calc(infinity * 1px);
+  background: var(--sn-border-strong);
+  cursor: pointer;
+  transition: background var(--sn-transition);
+}
+.sn-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sn-fg);
+  transition: translate var(--sn-transition), background var(--sn-transition);
+}
+.sn-switch:checked { background: var(--sn-fg); }
+.sn-switch:checked::before { translate: 14px 0; background: var(--sn-fg-inverse); }
+.sn-switch:focus-visible { outline: none; box-shadow: var(--sn-focus-ring); }
+.sn-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+label:has(> .sn-switch) { display: inline-flex; align-items: center; gap: var(--sn-s-2); cursor: pointer; }

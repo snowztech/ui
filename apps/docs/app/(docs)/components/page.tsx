@@ -1,6 +1,7 @@
 import { MarkSnowflake, Monogram, SnowWordmark, Avatar, AvatarStack, Pulse, Input, Textarea, Field, Callout, Terminal, IconButton, GithubIcon, MenuIcon } from "@snowztech/ui";
-import { SegmentedDemo, TabsDemo } from "../../../components/new-demos";
-import { ThemeToggle, CodeBlock } from "@snowztech/ui/client";
+import { SegmentedDemo, TabsDemo, DialogDemo, MenuDemo, SwitchDemo, ToastDemo } from "../../../components/new-demos";
+import { ThemeToggle, CodeBlock, Tooltip } from "@snowztech/ui/client";
+import { Select } from "@snowztech/ui";
 import { Code } from "../../../components/code";
 import { Snippets } from "../../../components/snippets";
 
@@ -226,6 +227,136 @@ export default function Components() {
   { label: "Overview", content: <p>…</p> },
   { label: "Usage", content: <p>…</p> },
 ]} />`}</Code>
+      </Snippets>
+
+      <h2>Select</h2>
+      <p>The native select, dressed like an input. Keyboard, phone pickers and forms keep working.</p>
+      <div className="sn-preview">
+        <Select aria-label="check every" defaultValue="5" style={{ width: 200 }}>
+          <option value="1">every minute</option>
+          <option value="5">every 5 minutes</option>
+          <option value="15">every 15 minutes</option>
+        </Select>
+        <Select size="sm" aria-label="range" style={{ width: 120 }}>
+          <option>24 hours</option>
+          <option>7 days</option>
+        </Select>
+      </div>
+      <Snippets>
+        <Code lang="html">{`<select class="sn-select" aria-label="check every">
+  <option>every minute</option>
+  <option>every 5 minutes</option>
+</select>`}</Code>
+        <Code lang="tsx">{`import { Select } from "@snowztech/ui";
+
+<Select aria-label="check every" value={every} onChange={(e) => setEvery(e.target.value)}>
+  <option value="1">every minute</option>
+  <option value="5">every 5 minutes</option>
+</Select>`}</Code>
+      </Snippets>
+
+      <h2>Switch</h2>
+      <p>On or off, applied right away. A checkbox with <code>role="switch"</code> underneath, so forms and labels work as usual.</p>
+      <div className="sn-preview">
+        <SwitchDemo />
+      </div>
+      <Snippets>
+        <Code lang="html">{`<label><input type="checkbox" role="switch" class="sn-switch" checked> Alerts on</label>`}</Code>
+        <Code lang="tsx">{`import { Switch } from "@snowztech/ui";
+
+<Switch label="Alerts on" checked={on} onChange={(e) => setOn(e.target.checked)} />`}</Code>
+      </Snippets>
+
+      <h2>Dialog</h2>
+      <p>A modal on the native <code>&lt;dialog&gt;</code>. The browser traps focus and closes it on Esc. In static HTML, buttons open and close it with no JS; ui-js adds closing on a backdrop click.</p>
+      <div className="sn-preview">
+        <DialogDemo />
+      </div>
+      <Snippets>
+        <Code lang="html">{`<button class="sn-btn" commandfor="del" command="show-modal">Delete monitor</button>
+
+<dialog id="del" class="sn-dialog" aria-labelledby="del-title">
+  <h2 id="del-title" class="sn-dialog__title">Delete this monitor?</h2>
+  <div class="sn-dialog__body">Its check history goes with it.</div>
+  <form method="dialog" class="sn-dialog__actions">
+    <button class="sn-btn sn-btn--ghost" value="cancel">Cancel</button>
+    <button class="sn-btn sn-btn--danger" value="delete">Delete</button>
+  </form>
+</dialog>`}</Code>
+        <Code lang="tsx">{`import { Dialog } from "@snowztech/ui/client";
+
+<Dialog
+  open={open}
+  onClose={() => setOpen(false)}
+  title="Delete this monitor?"
+  actions={<>
+    <Button variant="ghost" onClick={() => setOpen(false)}>Cancel</Button>
+    <Button variant="danger" onClick={remove}>Delete</Button>
+  </>}
+>
+  Its check history goes with it.
+</Dialog>`}</Code>
+      </Snippets>
+
+      <h2>Menu</h2>
+      <p>Actions that open from a button, on the Popover API. Esc and an outside click close it. ui-js adds arrow keys and closes it after a pick.</p>
+      <div className="sn-preview">
+        <MenuDemo />
+      </div>
+      <Snippets>
+        <Code lang="html">{`<button class="sn-btn" popovertarget="actions">Actions</button>
+<div id="actions" class="sn-menu" popover>
+  <button>Edit</button>
+  <button>Pause</button>
+  <hr>
+  <button class="sn-menu__danger">Delete</button>
+</div>`}</Code>
+        <Code lang="tsx">{`import { Menu } from "@snowztech/ui/client";
+
+<Menu
+  trigger={<Button>Actions</Button>}
+  items={[
+    { label: "Edit", onSelect: edit },
+    { label: "Docs", href: "/docs" },
+    "separator",
+    { label: "Delete", danger: true, onSelect: remove },
+  ]}
+/>`}</Code>
+      </Snippets>
+
+      <h2>Tooltip</h2>
+      <p>A short hint on hover or focus, CSS only. Use it for labels of icon buttons, never for anything the user must read. ui-js adds Esc to hide it.</p>
+      <div className="sn-preview">
+        <Tooltip content="Copy link">
+          <button className="sn-btn">Hover or focus me</button>
+        </Tooltip>
+      </div>
+      <Snippets>
+        <Code lang="html">{`<span class="sn-tooltip">
+  <button class="sn-icon-btn" aria-label="copy" aria-describedby="tip">…</button>
+  <span role="tooltip" id="tip">Copy link</span>
+</span>`}</Code>
+        <Code lang="tsx">{`import { Tooltip } from "@snowztech/ui/client";
+
+<Tooltip content="Copy link">
+  <IconButton aria-label="copy">…</IconButton>
+</Tooltip>`}</Code>
+      </Snippets>
+
+      <h2>Toast</h2>
+      <p>A short message in the corner that goes away on its own. Screen readers announce it. Same function in static HTML and React.</p>
+      <div className="sn-preview">
+        <ToastDemo />
+      </div>
+      <Snippets>
+        <Code lang="html">{`<script src="https://cdn.jsdelivr.net/npm/@snowztech/ui-js@0.10/dist/snowztech-ui.iife.min.js"></script>
+<script>
+  SnowztechUI.toast("example.com is back up", { tone: "success" });
+</script>`}</Code>
+        <Code lang="tsx">{`import { toast } from "@snowztech/ui/client";
+
+toast("Saved");
+toast("example.com is down", { tone: "danger", duration: 6000 });`}</Code>
       </Snippets>
 
       <h2>Badges</h2>
