@@ -1,5 +1,16 @@
 # @snowztech/ui
 
+## 0.10.0
+
+### Minor Changes
+
+- ccdd8db: Add select, switch, dialog, menu, tooltip and toast. Each works as plain CSS, with ui-js in static HTML, and as a React component, all built on browser features (`<dialog>`, the Popover API, anchor positioning) with no new dependencies. Two new tokens, `--sn-shadow-overlay` and `--sn-backdrop`, style anything that floats. Nothing to change in existing products.
+
+### Patch Changes
+
+- Updated dependencies [ccdd8db]
+  - @snowztech/ui-css@0.10.0
+
 ## 0.9.1
 
 ### Patch Changes
