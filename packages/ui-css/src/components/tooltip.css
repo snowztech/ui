@@ -1,0 +1,29 @@
+/* A short hint on hover or focus, CSS only. Point the trigger at the tip
+   with aria-describedby so screen readers read it too.
+   <span class="sn-tooltip"><button aria-describedby="t">…</button>
+   <span role="tooltip" id="t">Copy link</span></span> */
+.sn-tooltip { position: relative; display: inline-flex; }
+/* ponytail: always above and centered. Near a screen edge it can clip; move
+   to anchor positioning with fallbacks if that bites. */
+.sn-tooltip > [role="tooltip"] {
+  position: absolute;
+  bottom: calc(100% + var(--sn-s-2));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 10;
+  padding: var(--sn-s-1) var(--sn-s-2);
+  border-radius: var(--sn-radius-chip);
+  background: var(--sn-fg);
+  color: var(--sn-fg-inverse);
+  font-family: var(--sn-font-control);
+  font-size: var(--sn-text-xs);
+  line-height: var(--sn-leading-tight);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--sn-transition), visibility var(--sn-transition);
+}
+.sn-tooltip:is(:hover, :focus-within) > [role="tooltip"] { opacity: 1; visibility: visible; }
+/* Set by ui-js when Esc is pressed. */
+.sn-tooltip[data-sn-dismissed] > [role="tooltip"] { opacity: 0; visibility: hidden; }

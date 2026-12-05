@@ -29,8 +29,8 @@ export default function App() {
 - **Avatar**: image with initials fallback, circle/square, optional ring.
 - **38 line icons**: 1.5 stroke, 24px viewBox, geometric.
 - **Tokens**: CSS variables for color, type, spacing, radius. Dark + light themes.
-- **Components**: `<Button>` (a link when given `href`), `<IconButton>`, `<Badge>`, `<Card>`, `<Kbd>`, `<Input>`, `<Textarea>`, `<Field>`, `<Callout>`, `<Terminal>`, `<Pulse>`.
-- **Client components**: `<Segmented>`, `<Tabs>`, `<ThemeToggle>`, `<CopyButton>`, `<CodeBlock>` from `@snowztech/ui/client`.
+- **Components**: `<Button>` (a link when given `href`), `<IconButton>`, `<Badge>`, `<Card>`, `<Kbd>`, `<Input>`, `<Textarea>`, `<Select>`, `<Switch>`, `<Field>`, `<Callout>`, `<Terminal>`, `<Pulse>`.
+- **Client components**: `<Segmented>`, `<Tabs>`, `<Dialog>`, `<Menu>`, `<Tooltip>`, `<ThemeToggle>`, `<CopyButton>`, `<CodeBlock>` and `toast()` from `@snowztech/ui/client`. Dialog, menu and toast share their behavior with `@snowztech/ui-js`, so React and static sites act the same.
 - **Page structure stays as classes** from `@snowztech/ui-css`: `.sn-header`, `.sn-footer`, `.sn-faq`, `.sn-container`, `.sn-table`, `.sn-navlist`, `.sn-prose`. The markup is the whole API there, so a wrapper would add a layer and no types. A React component exists where it adds typed variants or behavior.
 
 ## Theme

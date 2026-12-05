@@ -98,6 +98,10 @@
   --sn-warning-soft: rgba(212, 168, 87, 0.10);
   --sn-danger-soft:  rgba(215, 112, 112, 0.10);
 
+  /* Things that float above the page: dialogs, menus, toasts. */
+  --sn-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --sn-backdrop: rgba(0, 0, 0, 0.6);
+
 
   /* Accent: each preset gives a dark and a light value. */
   --sn-accent-on-dark: #8ab4f8;
@@ -126,6 +130,8 @@
   --sn-success-soft: rgba(37, 122, 54, 0.08);
   --sn-warning-soft: rgba(140, 89, 0, 0.08);
   --sn-danger-soft:  rgba(192, 58, 58, 0.08);
+  --sn-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --sn-backdrop: rgba(10, 10, 10, 0.35);
 }
 
 /* Opt in with <html data-theme="system"> to follow the OS. A toggle that sets
@@ -153,6 +159,8 @@
     --sn-success-soft: rgba(37, 122, 54, 0.08);
     --sn-warning-soft: rgba(140, 89, 0, 0.08);
     --sn-danger-soft:  rgba(192, 58, 58, 0.08);
+  --sn-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --sn-backdrop: rgba(10, 10, 10, 0.35);
   }
 }
 

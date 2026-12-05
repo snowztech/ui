@@ -5,12 +5,21 @@ import { initCopyButtons } from "./copy-button";
 import { initThemeToggles } from "./theme-toggle";
 import { initTocs } from "./toc";
 import { initTabs } from "./tabs";
+import { initMenus } from "./menu";
+import { initDialogs } from "./dialog";
+import { initTooltips } from "./tooltip";
+
+// So plain HTML can call SnowztechUI.toast("Saved") from the script tag build.
+export { toast } from "./toast";
 
 export function init(root: ParentNode = document): void {
   initCopyButtons(root);
   initThemeToggles(root);
   initTocs(root);
   initTabs(root);
+  initMenus(root);
+  initDialogs(root);
+  initTooltips();
 }
 
 if (typeof document !== "undefined") {

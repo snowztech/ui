@@ -75,6 +75,12 @@ Tokens prefix `--sn-`. Classes prefix `sn-`. Modifier classes use `--`.
 | `sn-segmented`    | `--sm`, `__label`; picked option has `aria-pressed="true"` or `aria-current` |
 | `sn-tabs`         | `--sm`; `role="tab"` with `aria-selected`, or links with `aria-current` |
 | `sn-input`        | `--sm --lg --invalid`                              |
+| `sn-select`       | `--sm`, on a native `<select>`                     |
+| `sn-switch`       | on `<input type="checkbox" role="switch">`         |
+| `sn-dialog`       | `__title __body __actions`, on a native `<dialog>` |
+| `sn-menu`         | `__danger`, on a `popover` element; items are buttons or links, `<hr>` separates |
+| `sn-tooltip`      | wraps the trigger and a `role="tooltip"` element   |
+| `sn-toaster`, `sn-toast` | `--success --warning --danger`; made by ui-js `toast()` |
 | `sn-card`         | `--raised --inset --accent` (`--rounded` is deprecated) |
 | `sn-table`        | `--hover`, `.sn-num` cells; wrap in `sn-table-wrap` |
 | `sn-navlist`      | `__title`; current link has `aria-current="page"` |

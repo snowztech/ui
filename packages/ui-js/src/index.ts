@@ -19,4 +19,12 @@ export { bindToc, initTocs } from "./toc";
 
 export { bindTabs, initTabs } from "./tabs";
 
+export { bindMenu, initMenus } from "./menu";
+
+export { bindDialog, initDialogs } from "./dialog";
+
+export { initTooltips } from "./tooltip";
+
+export { toast, type ToastTone, type ToastOptions } from "./toast";
+
 export { init } from "./auto";

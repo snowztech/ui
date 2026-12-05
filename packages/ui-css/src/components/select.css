@@ -1,0 +1,28 @@
+/* The native <select>, dressed like an input. Staying native keeps the
+   keyboard, phone pickers and form submission working. */
+.sn-select {
+  appearance: none;
+  width: 100%;
+  height: var(--sn-control-md);
+  padding: 0 calc(var(--sn-s-3) + 16px) 0 var(--sn-s-3);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-control);
+  background-color: transparent;
+  /* A chevron from two triangles, so it follows the text color. */
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--sn-fg);
+  font-family: var(--sn-font-body);
+  font-size: var(--sn-text-base);
+  cursor: pointer;
+  transition: border-color var(--sn-transition), box-shadow var(--sn-transition);
+}
+.sn-select:hover { border-color: var(--sn-fg-subtle); }
+.sn-select:focus { outline: none; border-color: var(--sn-accent); box-shadow: var(--sn-focus-ring); }
+.sn-select:disabled { color: var(--sn-fg-faint); background-color: var(--sn-bg-inset); cursor: not-allowed; }
+.sn-select option { background: var(--sn-bg-elev-2); color: var(--sn-fg); }
+.sn-select--sm { height: var(--sn-control-sm); padding-left: var(--sn-s-2); font-size: var(--sn-text-sm); }

@@ -1,0 +1,29 @@
+/* A modal on the native <dialog>. showModal() traps focus, Esc closes it and
+   the browser draws the backdrop. Plain HTML needs no JS:
+   <button commandfor="d" command="show-modal">, and command="close" inside. */
+.sn-dialog {
+  width: min(440px, calc(100vw - 2 * var(--sn-gutter)));
+  max-height: calc(100dvh - 2 * var(--sn-gutter));
+  padding: var(--sn-pad-surface);
+  border: 1px solid var(--sn-border-strong);
+  border-radius: var(--sn-radius-surface);
+  background: var(--sn-bg-elev-2);
+  color: var(--sn-fg);
+  box-shadow: var(--sn-shadow-overlay);
+}
+.sn-dialog::backdrop { background: var(--sn-backdrop); }
+.sn-dialog[open] { animation: sn-pop var(--sn-base) var(--sn-ease); }
+.sn-dialog__title {
+  margin: 0 0 var(--sn-s-2);
+  font-family: var(--sn-font-display);
+  font-size: var(--sn-text-lg);
+  font-weight: var(--sn-display-weight);
+}
+.sn-dialog__body { color: var(--sn-fg-muted); font-size: var(--sn-text-sm); line-height: var(--sn-leading-normal); }
+.sn-dialog__actions { display: flex; justify-content: flex-end; gap: var(--sn-s-2); margin-top: var(--sn-s-5); }
+
+/* Shared by everything that floats: dialog, menu, toast. */
+@keyframes sn-pop { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .sn-dialog[open], .sn-menu:popover-open, .sn-toast { animation: none; }
+}
