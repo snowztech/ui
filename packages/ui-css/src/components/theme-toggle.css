@@ -12,8 +12,9 @@
   justify-content: center;
   transition: background var(--sn-transition), border-color var(--sn-transition), box-shadow var(--sn-transition);
 }
-.sn-theme-toggle:hover { background: var(--sn-hover); }
-.sn-theme-toggle:active { background: var(--sn-pressed); }
+/* No hover tile: the dot is the whole control, so it reacts instead. */
+.sn-theme-toggle:hover .sn-theme-toggle__indicator { border-color: var(--sn-fg); box-shadow: 0 0 0 4px var(--sn-hover); }
+.sn-theme-toggle:active .sn-theme-toggle__indicator { transform: var(--sn-press); }
 .sn-theme-toggle:focus-visible { outline: none; border-color: var(--sn-accent); box-shadow: var(--sn-focus-ring); }
 
 .sn-theme-toggle__indicator {
@@ -23,7 +24,7 @@
   border-radius: 50%;
   border: 1px solid var(--sn-fg-muted);
   background: var(--sn-fg);
-  transition: background var(--sn-transition), border-color var(--sn-transition), box-shadow var(--sn-transition);
+  transition: background var(--sn-transition), border-color var(--sn-transition), box-shadow var(--sn-transition), transform var(--sn-transition);
 }
 [data-theme="light"] .sn-theme-toggle__indicator { background: transparent; }
 @media (prefers-color-scheme: light) {
