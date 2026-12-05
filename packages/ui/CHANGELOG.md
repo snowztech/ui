@@ -1,5 +1,15 @@
 # @snowztech/ui
 
+## 0.11.0
+
+### Minor Changes
+
+- 479a850: Add brand logos (DiscordLogo, SlackLogo, TelegramLogo, NtfyLogo, GithubLogo) in brand colors with a `mono` option, and a WebhookIcon.
+
+### Patch Changes
+
+- @snowztech/ui-css@0.11.0
+
 ## 0.10.0
 
 ### Minor Changes
