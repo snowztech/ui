@@ -1,6 +1,7 @@
 export * from "./mark";
 export * from "./snowflake";
 export * from "./icons";
+export * from "./brands";
 export * from "./avatar";
 export * from "./pulse";
 export * from "./input";
