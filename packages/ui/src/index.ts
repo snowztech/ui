@@ -4,6 +4,7 @@ export * from "./icons";
 export * from "./brands";
 export * from "./avatar";
 export * from "./pulse";
+export * from "./spinner";
 export * from "./input";
 export * from "./select";
 export * from "./switch";

@@ -5,6 +5,8 @@ const cx = (...parts: Array<string | undefined | false>) => parts.filter(Boolean
 type Common = {
   variant?: "primary" | "secondary" | "ghost" | "accent" | "danger";
   size?: "sm" | "md" | "lg";
+  /** Shows a spinner before the label and disables the button until it's done. */
+  loading?: boolean;
 };
 
 export type ButtonProps = Common &
@@ -14,7 +16,7 @@ export type ButtonProps = Common &
   );
 
 /** A button, or a link styled as one when you pass `href`. */
-export function Button({ variant = "secondary", size = "md", className, ...rest }: ButtonProps) {
+export function Button({ variant = "secondary", size = "md", loading, className, children, ...rest }: ButtonProps) {
   const cls = cx(
     "sn-btn",
     `sn-btn--${variant}`,
@@ -22,9 +24,10 @@ export function Button({ variant = "secondary", size = "md", className, ...rest 
     size === "lg" && "sn-btn--lg",
     className,
   );
+  const content = loading ? <><span className="sn-spinner" aria-hidden="true" />{children}</> : children;
   if (rest.href !== undefined) {
-    return <a className={cls} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)} />;
+    return <a className={cls} aria-busy={loading || undefined} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>{content}</a>;
   }
-  const { type = "button", ...button } = rest as React.ButtonHTMLAttributes<HTMLButtonElement>;
-  return <button type={type} className={cls} {...button} />;
+  const { type = "button", disabled, ...button } = rest as React.ButtonHTMLAttributes<HTMLButtonElement>;
+  return <button type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...button}>{content}</button>;
 }

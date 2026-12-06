@@ -1,0 +1,20 @@
+/* A ring with a gap that turns. It draws in currentColor at 1em, so inside a
+   button it takes the button's text color and size. */
+.sn-spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--sn-spinner-size, 1em);
+  height: var(--sn-spinner-size, 1em);
+  border: max(1.5px, calc(var(--sn-spinner-size, 1em) / 8)) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: sn-spin 0.75s linear infinite;
+}
+
+/* Turning is how it says work is going on, so it keeps turning when motion is
+   reduced, only slower. This wins over the reset in base.css. */
+@media (prefers-reduced-motion: reduce) {
+  .sn-spinner {
+    animation: sn-spin 1.5s linear infinite !important;
+  }
+}
