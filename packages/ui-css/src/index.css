@@ -26,6 +26,7 @@
 @import "./components/monogram.css";
 @import "./components/avatar.css";
 @import "./components/pulse.css";
+@import "./components/spinner.css";
 @import "./components/copy-button.css";
 @import "./components/prose.css";
 @import "./components/callout.css";

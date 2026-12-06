@@ -23,6 +23,9 @@
 .sn-btn:focus-visible { outline: none; border-color: var(--sn-accent); box-shadow: var(--sn-focus-ring); }
 .sn-btn:active:not([disabled]) { transform: var(--sn-press); }
 .sn-btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+/* Busy: disabled so it can't be sent twice, but not faded, since it's working.
+   It ignores the pointer too, or the hover color shows under the click. */
+.sn-btn[aria-busy="true"] { opacity: 1; pointer-events: none; }
 .sn-btn--sm { height: var(--sn-control-sm); font-size: var(--sn-text-xs); padding: 0 var(--sn-s-3); }
 .sn-btn--lg { height: var(--sn-control-lg); font-size: var(--sn-text-base); padding: 0 var(--sn-s-5); }
 

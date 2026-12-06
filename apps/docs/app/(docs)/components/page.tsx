@@ -1,5 +1,5 @@
-import { MarkSnowflake, Monogram, SnowWordmark, Avatar, AvatarStack, Pulse, Input, Textarea, Field, Callout, Terminal, IconButton, GithubIcon, MenuIcon } from "@snowztech/ui";
-import { SegmentedDemo, TabsDemo, DialogDemo, MenuDemo, SwitchDemo, ToastDemo } from "../../../components/new-demos";
+import { MarkSnowflake, Monogram, SnowWordmark, Avatar, AvatarStack, Pulse, Spinner, Button, Input, Textarea, Field, Callout, Terminal, IconButton, GithubIcon, MenuIcon } from "@snowztech/ui";
+import { SegmentedDemo, TabsDemo, DialogDemo, MenuDemo, SwitchDemo, ToastDemo, LoadingDemo } from "../../../components/new-demos";
 import { ThemeToggle, CodeBlock, Tooltip } from "@snowztech/ui/client";
 import { Select } from "@snowztech/ui";
 import { Code } from "../../../components/code";
@@ -149,6 +149,23 @@ export default function Components() {
 <Pulse color="var(--sn-danger)" label="down" />`}</Code>
       </Snippets>
 
+      <h2>Spinner</h2>
+      <p>For work under way, like a save or a restart. It takes the color and size of the text around it. With reduced motion it still turns, slower. In a button, use the button&apos;s loading state below.</p>
+      <div className="sn-preview">
+        <Spinner />
+        <Spinner size={20} />
+        <Spinner size={28} />
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 8, color: "var(--sn-fg-muted)" }}><Spinner label="Restarting" /> Restarting</span>
+      </div>
+      <Snippets>
+        <Code lang="html">{`<span class="sn-spinner" role="status" aria-label="Loading"></span>
+<span class="sn-spinner" role="status" aria-label="Loading" style="--sn-spinner-size: 20px"></span>`}</Code>
+        <Code lang="tsx">{`import { Spinner } from "@snowztech/ui";
+
+<Spinner />
+<Spinner size={20} label="Restarting" />`}</Code>
+      </Snippets>
+
       <h2>Buttons</h2>
       <p><code>.sn-btn</code> + a variant. Sizes via <code>--sm</code> / <code>--lg</code>.</p>
       <div className="sn-preview sn-preview--column">
@@ -174,6 +191,23 @@ export default function Components() {
 <Button variant="primary">Primary</Button>
 <Button size="sm">Small</Button>
 <Button variant="accent" size="lg" href="/download">Download</Button>`}</Code>
+      </Snippets>
+
+      <h3>Loading</h3>
+      <p>While it works, a button shows a spinner and can&apos;t be pressed again. It stays at full strength, unlike a disabled one. Press Save to see it.</p>
+      <div className="sn-preview">
+        <LoadingDemo />
+        <Button loading>Checking</Button>
+        <Button variant="ghost" size="sm" loading>Checking</Button>
+        <Button variant="accent" size="lg" loading>Deploying</Button>
+      </div>
+      <Snippets>
+        <Code lang="html">{`<button class="sn-btn sn-btn--primary" aria-busy="true" disabled>
+  <span class="sn-spinner" aria-hidden="true"></span>Saving
+</button>`}</Code>
+        <Code lang="tsx">{`<Button variant="primary" loading={saving} onClick={save}>
+  {saving ? "Saving" : "Save"}
+</Button>`}</Code>
       </Snippets>
 
       <h2>Icon button</h2>
